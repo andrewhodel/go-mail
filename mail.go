@@ -1252,7 +1252,7 @@ func smtpHandleClient(ip_ac *ipac.Ipac, is_new bool, using_tls bool, conn net.Co
 								// remove the headers from part
 								part = slices.Delete(part, 0, last_header_end_pos + 4)
 
-								if (strings.Index(headers["content-type"], "multipart/alternative") == 0) {
+								if (len(part) >= 2 && strings.Index(headers["content-type"], "multipart/alternative") == 0) {
 
 									// add a special is_alternative header to each part
 									// allowing selection of multipart/alternative parts from inbound_parts easily
